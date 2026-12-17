@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user settings, scoring presets, and learned squad/player name aliases.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address (private)." },
+        "languageCode": { "type": "string", "enum": ["en", "bn"], "description": "Preferred UI language." },
+        "themeMode": { "type": "string", "enum": ["dark", "light", "system"], "description": "Preferred color theme." },
+        "learnedAliases": { "type": "object", "description": "Map of OCR alias to confirmed squad/player name." },
+        "scoringPresets": { "type": "array", "description": "Saved custom scoring preset definitions." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "languageCode", "themeMode", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Top-level Free Fire esports tournament metadata and role membership.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "UID of the tournament owner." },
+        "memberUids": { "type": "array", "description": "Bounded list of member UIDs including owner, scorers, and viewers." },
+        "scorerUids": { "type": "array", "description": "Bounded list of UIDs with scorer permissions." },
+        "roles": { "type": "object", "description": "Map of UID to role string (OWNER, SCORER, VIEWER)." },
+        "name": { "type": "string", "description": "Tournament title." },
+        "organizerName": { "type": "string", "description": "Organizer name." },
+        "tournamentDate": { "type": "string", "description": "Display date or schedule." },
+        "prizePool": { "type": "string", "description": "Prize pool label." },
+        "sponsorInfo": { "type": "string", "description": "Sponsor text." },
+        "description": { "type": "string", "description": "Tournament description." },
+        "logoColorHex": { "type": "string", "description": "Accent color hex for tournament branding." },
+        "logoUri": { "type": "string", "description": "Optional tournament logo URI." },
+        "bannerUri": { "type": "string", "description": "Optional tournament banner URI." },
+        "status": { "type": "string", "enum": ["UPCOMING", "LIVE", "COMPLETED", "ARCHIVED"], "description": "Tournament lifecycle status." },
+        "publicVisible": { "type": "boolean", "description": "Whether public live view-only access is enabled." },
+        "shareCode": { "type": "string", "description": "Unique short share code for public tournament links." },
+        "demo": { "type": "boolean", "description": "Whether this is preloaded DEMO DATA." },
+        "activeStageId": { "type": "string", "description": "Currently selected stage ID." },
+        "lastInviteCode": { "type": "string", "description": "Most recent invite code used to join." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["ownerId", "memberUids", "scorerUids", "roles", "name", "organizerName", "status", "publicVisible", "shareCode", "demo", "createdAt", "updatedAt"]
+    },
+    "Stage": {
+      "title": "Stage",
+      "description": "Tournament stage configuration including groups, qualification rules, and scoring rules.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "scorerUids": { "type": "array" },
+        "publicVisible": { "type": "boolean" },
+        "name": { "type": "string" },
+        "stageType": { "type": "string", "enum": ["QUALIFIER", "SEMI_FINAL", "GRAND_FINAL", "CUSTOM"] },
+        "orderIndex": { "type": "integer" },
+        "groups": { "type": "array", "description": "List of group names such as Group A, Group B." },
+        "qualifyingCount": { "type": "integer" },
+        "carryForwardPoints": { "type": "boolean" },
+        "matchPointEnabled": { "type": "boolean" },
+        "matchPointThreshold": { "type": "integer" },
+        "placementPoints": { "type": "array", "description": "Points per placement rank 1..N." },
+        "killPointValue": { "type": "integer" },
+        "tieBreakOrder": { "type": "array", "description": "Ordered tie-breaker keys." },
+        "lobbySize": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "scorerUids", "publicVisible", "name", "stageType", "orderIndex", "groups", "qualifyingCount", "carryForwardPoints", "matchPointEnabled", "matchPointThreshold", "placementPoints", "killPointValue", "tieBreakOrder", "lobbySize", "createdAt", "updatedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Public-safe squad record (never stores private player in-game IDs).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "scorerUids": { "type": "array" },
+        "publicVisible": { "type": "boolean" },
+        "name": { "type": "string" },
+        "tag": { "type": "string" },
+        "logoColorHex": { "type": "string" },
+        "logoUri": { "type": "string" },
+        "groupId": { "type": "string" },
+        "stageIds": { "type": "array" },
+        "disqualified": { "type": "boolean" },
+        "playerNames": { "type": "array", "description": "Public display names of players only." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "scorerUids", "publicVisible", "name", "tag", "logoColorHex", "groupId", "stageIds", "disqualified", "playerNames", "createdAt", "updatedAt"]
+    },
+    "PrivatePlayer": {
+      "title": "PrivatePlayer",
+      "description": "Private player roster entry containing in-game UID; accessible only to OWNER and SCORER.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "scorerUids": { "type": "array" },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "playerName": { "type": "string" },
+        "inGameId": { "type": "string" },
+        "roleLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "scorerUids", "teamId", "teamName", "playerName", "inGameId", "roleLabel", "createdAt", "updatedAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Match metadata and confirmed squad/player scoring breakdown.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "scorerUids": { "type": "array" },
+        "publicVisible": { "type": "boolean" },
+        "stageId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "matchNumber": { "type": "integer" },
+        "name": { "type": "string" },
+        "mapName": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "matchDay": { "type": "string" },
+        "status": { "type": "string", "enum": ["SCHEDULED", "COMPLETED"] },
+        "mvpPlayerName": { "type": "string" },
+        "mvpTeamId": { "type": "string" },
+        "mvpReason": { "type": "string" },
+        "screenshotCount": { "type": "integer" },
+        "results": { "type": "array", "description": "List of squad result maps for this match." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "scorerUids", "publicVisible", "stageId", "groupId", "matchNumber", "name", "mapName", "status", "screenshotCount", "results", "createdAt", "updatedAt"]
+    },
+    "PrivateScreenshot": {
+      "title": "PrivateScreenshot",
+      "description": "Private screenshot upload metadata accessible only to OWNER and SCORER.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "scorerUids": { "type": "array" },
+        "matchId": { "type": "string" },
+        "localUri": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "scorerUids", "matchId", "localUri", "summary", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Private tournament edit history accessible only to OWNER and SCORER.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "scorerUids": { "type": "array" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "previousValue": { "type": "string" },
+        "newValue": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "scorerUids", "actorUid", "actorName", "action", "targetType", "targetId", "targetName", "previousValue", "newValue", "createdAt"]
+    },
+    "Invite": {
+      "title": "Invite",
+      "description": "Co-host invitation code allowing authorized users to join a tournament as SCORER or VIEWER.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "role": { "type": "string", "enum": ["SCORER", "VIEWER"] },
+        "code": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentName", "ownerId", "role", "code", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user settings, saved scoring presets, and learned OCR aliases."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament metadata and membership access control."
+    },
+    "/tournaments/{tournamentId}/stages/{stageId}": {
+      "schema": { "$ref": "#/entities/Stage" },
+      "description": "Tournament stages with groups, qualification config, and scoring rules."
+    },
+    "/tournaments/{tournamentId}/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Public-safe squad roster entries."
+    },
+    "/tournaments/{tournamentId}/private_players/{playerId}": {
+      "schema": { "$ref": "#/entities/PrivatePlayer" },
+      "description": "Private player roster with in-game UIDs restricted to OWNER and SCORER."
+    },
+    "/tournaments/{tournamentId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Match records and confirmed squad/player scoring entries."
+    },
+    "/tournaments/{tournamentId}/private_screenshots/{screenshotId}": {
+      "schema": { "$ref": "#/entities/PrivateScreenshot" },
+      "description": "Private screenshot upload records restricted to OWNER and SCORER."
+    },
+    "/tournaments/{tournamentId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Private tournament edit history restricted to OWNER and SCORER."
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/Invite" },
+      "description": "Co-host invitation codes."
+    }
+  }
+}

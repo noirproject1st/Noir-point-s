@@ -1,0 +1,6 @@
+{
+  "name": "Noir Point's",
+  "description": "Free Fire Esports Tournament Management and Live Point Table Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
